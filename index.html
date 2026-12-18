@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>孕產婦小幫手 ♡</title>
+<style>
+:root{--cream:#fff9f3;--pink:#f5dde0;--rose:#c98291;--deep:#986575;--sage:#e9f0e8;--beige:#f7eee3;--ink:#55484a;--muted:#897d7e;--line:#eee2df;--white:#fff;--red:#b84d55;--yellow:#ad7a2c;--green:#548263}
+*{box-sizing:border-box}body{margin:0;background:#f7f3ef;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.65}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{max-width:1080px;margin:auto;min-height:100vh;background:var(--cream);box-shadow:0 0 30px #59413b12}
+header{padding:24px 22px 18px;background:linear-gradient(135deg,#f8e6e5,#fff8f1);border-bottom:1px solid var(--line)}
+.brand{font-size:25px;font-weight:800;color:var(--deep);letter-spacing:.5px}.tag{font-size:13px;color:var(--muted)}
+main{padding:18px 18px 100px}.nav{position:sticky;bottom:0;z-index:5;display:flex;justify-content:space-around;background:#fffdfb;border-top:1px solid var(--line);padding:9px 4px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -5px 18px #644d3b0b}
+.nav button{background:transparent;color:var(--muted);font-size:13px;padding:7px 12px;border-radius:14px}.nav button.active{background:var(--pink);color:var(--deep);font-weight:700}
+h1{font-size:22px;margin:4px 0 14px;color:var(--deep)}h2{font-size:18px;margin:0 0 10px;color:var(--deep)}h3{font-size:16px;margin:0 0 7px}
+p{margin:5px 0}.muted,.small{color:var(--muted);font-size:13px}.small{font-size:12px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:15px;margin:11px 0;box-shadow:0 3px 12px #745c4e08}
+.hero{background:var(--pink);border:0}.sage{background:var(--sage)}.beige{background:var(--beige)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;text-align:left;color:var(--ink);min-height:94px}.tile strong{display:block;color:var(--deep);font-size:16px}.tile span{font-size:12px;color:var(--muted)}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.grow{flex:1;min-width:0}
+.btn{background:var(--rose);color:white;padding:10px 15px;border-radius:12px;font-weight:650}.btn.secondary{background:#f5ecea;color:var(--deep)}.btn.ghost{background:transparent;color:var(--deep);border:1px solid var(--line)}.btn.danger{background:#b95e63}.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #e6d8d5;border-radius:11px;background:#fff;color:var(--ink);margin:4px 0 10px}textarea{min-height:80px;resize:vertical}label{display:block;font-size:13px;font-weight:700;color:var(--deep);margin-top:7px}
+.pill{display:inline-block;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:700}.green{background:#e4f1e7;color:var(--green)}.yellow{background:#fbf0d9;color:var(--yellow)}.red{background:#f8e2e2;color:var(--red)}
+.item{border:1px solid var(--line);border-radius:13px;padding:12px;background:#fff;margin:8px 0;cursor:pointer}.item:hover,.tile:hover{border-color:#d8aab3;background:#fffdfd}.item.active{border-color:var(--rose);background:#fff6f6}
+.detail{background:#fff9f7;border:1px solid #efdadd;border-radius:15px;padding:15px;margin-top:12px}
+.tabs{display:flex;gap:7px;overflow:auto;padding:3px 0 9px}.tabs button{white-space:nowrap;border-radius:20px;padding:7px 12px;background:#f4eae7;color:var(--deep);font-size:13px}.tabs button.active{background:var(--rose);color:white}
+.option{display:flex;align-items:flex-start;gap:9px;padding:10px;border:1px solid var(--line);border-radius:11px;margin:7px 0;background:#fff;cursor:pointer}.option input{width:auto;margin:4px 0 0}
+.progress{height:8px;background:#eee5e2;border-radius:20px;overflow:hidden}.progress div{height:100%;background:var(--rose);width:0}
+footer{font-size:12px;color:var(--muted);padding:15px;text-align:center}
+@media(min-width:760px){main{padding:24px 30px 110px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.food-layout{display:grid;grid-template-columns: minmax(0,1fr) minmax(280px,.9fr);gap:15px}.brand{font-size:29px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">孕產婦小幫手 ♡</div><div class="tag">陪伴妳走過每一個孕產階段</div></header>
+<main id="view"></main>
+<nav class="nav">
+<button data-tab="首頁" class="active">⌂ 首頁</button><button data-tab="紀錄">▤ 紀錄</button><button data-tab="衛教">♡ 衛教</button><button data-tab="家庭">♧ 家庭</button><button data-tab="我的">☻ 我的</button>
+</nav>
+<footer>本原型為衛教與課堂展示用途，不能取代醫療診斷或醫療人員指示。</footer>
+</div>
+<script>
+const categories=[
+{ name:"孕期管理",items:["孕期週數紀錄","產檢提醒","孕期營養衛教","胎動紀錄","孕期症狀辨識小幫手","孕婦食物紅綠燈","孕期水腫觀察日記","孕婦運動教練","孕期迷思破解"]},
+{ name:"生產準備",items:["生產倒數準備清單"]},
+{ name:"產後照護",items:["產後照護資訊","產後情緒溫度計（EPDS）","傷口復原追蹤器","母乳哺餵問題診療室","媽媽睡眠與疲勞管理","產後身體復原日記"]},
+{ name:"家庭共同照護",items:["神隊友爸爸模式 ♡"]}
+];
+const foods=[
+["主食類","白飯","綠燈","提供醣類及熱量。","正常份量食用，可搭配全穀雜糧。"],
+["主食類","糙米飯","綠燈","含膳食纖維及維生素B群。","與白飯交替搭配，充分煮熟。"],
+["主食類","地瓜","綠燈","含膳食纖維及鉀。","蒸熟食用，適量取代部分主食。"],
+["主食類","燕麥","綠燈","含膳食纖維，有助排便。","選擇無額外加糖產品。"],
+["主食類","全麥吐司","綠燈","可提供膳食纖維。","搭配蛋、乳品或豆製品更均衡。"],
+["蛋白質類","全熟雞蛋","綠燈","提供優質蛋白質及膽鹼。","蛋白與蛋黃都應充分煮熟。"],
+["蛋白質類","半熟蛋","紅燈","未完全熟透可能有沙門氏菌等食安風險。","改吃全熟蛋。"],
+["蛋白質類","全熟雞肉","綠燈","提供優質蛋白質。","中心充分加熱，不吃生或未熟雞肉。"],
+["蛋白質類","豬肉","綠燈","含蛋白質及鐵質。","充分煮熟，避免生肉及未熟肉品。"],
+["蛋白質類","牛肉","綠燈","含蛋白質及血基質鐵。","選擇全熟，避免生牛肉及半熟牛排。"],
+["蛋白質類","豆腐","綠燈","植物性蛋白質及鈣質來源。","選擇保存良好、充分加熱的產品。"],
+["蛋白質類","無糖豆漿","綠燈","提供植物性蛋白質。","選擇合格產品並妥善冷藏。"],
+["海鮮魚類","熟鮭魚","綠燈","含蛋白質及Omega-3脂肪酸。","充分煮熟，適量輪替不同魚種。"],
+["海鮮魚類","生魚片","紅燈","生食可能受到細菌或寄生蟲污染。","孕期避免生食，改選充分煮熟的魚類。"],
+["海鮮魚類","熟蝦","綠燈","含蛋白質及礦物質。","充分煮熟，留意個人過敏史。"],
+["海鮮魚類","熟蛤蜊","綠燈","含蛋白質及鐵質。","充分加熱至熟透，不吃來源不明或未熟貝類。"],
+["海鮮魚類","熟牡蠣","綠燈","含鋅及蛋白質。","必須充分煮熟，避免生蠔。"],
+["海鮮魚類","旗魚","紅燈","大型魚類可能累積較高甲基汞。","孕期避免高汞大型魚類，改選低汞魚種。"],
+["海鮮魚類","鯊魚","紅燈","屬於需避免的高汞大型魚類。","改選低汞魚類。"],
+["蔬菜類","菠菜","綠燈","含葉酸、鐵及膳食纖維。","洗淨後充分烹煮。"],
+["蔬菜類","花椰菜","綠燈","含維生素C及膳食纖維。","洗淨並煮熟。"],
+["蔬菜類","高麗菜","綠燈","含膳食纖維及維生素。","充分洗淨，可清炒或煮熟。"],
+["蔬菜類","生菜沙拉","黃燈","生菜若清洗不完全，可能有微生物污染。","優先選熟蔬菜；若食用須確認清洗及保存安全。"],
+["水果類","蘋果","綠燈","含膳食纖維。","食用前以流動清水充分清洗。"],
+["水果類","香蕉","綠燈","含鉀及碳水化合物。","適量食用，不需大量補充。"],
+["水果類","芭樂","綠燈","含維生素C及膳食纖維。","清洗乾淨後食用，注意份量。"],
+["水果類","成熟木瓜","綠燈","提供維生素及纖維。","選成熟、清洗乾淨的木瓜。"],
+["水果類","未成熟青木瓜","黃燈","孕期食用安全資料有限。","避免大量食用，選成熟水果較合適。"],
+["乳品類","殺菌鮮奶","綠燈","提供鈣質及蛋白質。","選擇經殺菌處理的乳品並冷藏。"],
+["乳品類","未殺菌生乳","紅燈","可能含有李斯特菌等致病菌。","改選巴氏殺菌或超高溫滅菌乳品。"],
+["乳品類","優格","綠燈","可提供蛋白質及鈣質。","選擇以殺菌乳製作、保存良好的產品。"],
+["乳品類","未殺菌軟起司","紅燈","可能有李斯特菌污染風險。","選擇以殺菌乳製作的起司。"],
+["飲品類","白開水","綠燈","維持身體水分及正常生理功能。","分次補充，依活動量調整。"],
+["飲品類","咖啡","黃燈","含咖啡因，攝取過量需留意。","孕期每日咖啡因總量建議不超過200毫克。"],
+["飲品類","茶","黃燈","部分茶飲含咖啡因。","留意種類、濃度與飲用量。"],
+["飲品類","能量飲料","紅燈","咖啡因及其他刺激成分可能較高。","孕期避免飲用。"],
+["飲品類","酒精飲料","紅燈","孕期沒有已知安全的飲酒量。","孕期完全避免酒精。"],
+["加工食品","火腿","黃燈","屬加工肉品，鈉含量通常較高。","減少頻率，食用前充分加熱。"],
+["加工食品","香腸","黃燈","常含較多鈉及脂肪。","適量、充分加熱。"],
+["加工食品","泡菜","黃燈","可能含較高鈉，需注意保存。","注意來源、保存及加熱。"],
+["加工食品","生火腿","紅燈","未經充分加熱的肉品有病原菌風險。","孕期避免生食，改選充分加熱肉品。"],
+["台灣常見料理","麻油雞","黃燈","料理可能加入米酒，不能假設酒精已完全揮發。","選擇不加酒版本，並確認食材全熟。"],
+["台灣常見料理","燒酒雞","紅燈","含酒料理無法保證酒精完全揮發。","孕期避免含酒料理。"],
+["台灣常見料理","滷肉飯","黃燈","常有較高油脂及鈉。","適量食用，搭配蔬菜並減少滷汁。"],
+["台灣常見料理","火鍋","黃燈","食材多，容易有生熟食交叉污染。","肉類、海鮮及蛋都要煮熟，生熟筷分開。"],
+["台灣常見料理","炸熟臭豆腐","綠燈","充分加熱可降低微生物風險。","選衛生店家，確認中心熱透。"],
+["日韓料理","熟食壽司","黃燈","熟食配料仍需注意保存及交叉污染。","選擇現做、充分加熱配料並可靠冷藏的店家。"],
+["日韓料理","生魚握壽司","紅燈","生魚片有食源性病原風險。","選擇熟蝦、熟魚或玉子燒等全熟配料。"],
+["日韓料理","韓式泡菜鍋","黃燈","需注意鈉含量及食材是否煮熟。","肉片及海鮮煮熟，湯底適量。"]
+].map(x=>({cat:x[0],name:x[1],light:x[2],reason:x[3],tip:x[4]}));
+const myths=[
+["懷孕未滿三個月不能說？","沒有醫學證據顯示告知他人會增加流產風險。是否分享由孕婦自行決定。"],
+["孕婦不能參加婚喪喜慶？","沒有一律禁止的醫學規定，留意休息、環境及飲食衛生即可。"],
+["懷孕不能拿剪刀或針線？","沒有科學證據支持這項禁忌，正常使用工具並注意安全即可。"],
+["吃深色食物寶寶皮膚會變黑？","胎兒膚色主要受遺傳影響，食物顏色不會決定寶寶膚色。"],
+["吃冰會傷害胎兒？","適量食用乾淨、保存良好的冰品通常不會直接傷害胎兒，注意糖分及衛生。"],
+["懷孕完全不能喝咖啡或茶？","不必完全禁止，但須計算所有來源的咖啡因，建議每日不超過200毫克。"],
+["麻油雞煮滾後酒精一定揮發？","不一定。烹調後仍可能殘留酒精，孕期應避免含酒料理。"],
+["水果吃越多越好？","水果有營養，但仍含糖分，應適量並搭配蔬菜及其他食物。"],
+["吃蝦蟹會讓寶寶過敏？","沒有證據顯示孕期吃海鮮就會讓寶寶過敏；注意煮熟及自身過敏史。"],
+["孕期不能吃生魚片？","建議避免生魚片及生食海鮮，以降低寄生蟲及食源性病原風險。"],
+["懷孕一定要吃兩人份？","不需要。應依孕期、體重及活動量調整，不是把食量加倍。"],
+["肚子尖生男、肚子圓生女？","肚型受胎位、體型及腹部肌肉等影響，不能判斷胎兒性別。"],
+["酸兒辣女？","孕婦口味改變與荷爾蒙及個人感受有關，不能預測胎兒性別。"],
+["懷孕不能運動？","無特殊禁忌者通常可以適度運動，依孕期及醫師建議調整。"],
+["懷孕完全不能按摩？","不一定，但應選擇熟悉孕婦照護的合格人員，並避開不適合的操作。"],
+["孕期不能有性生活？","一般低風險孕期不一定需要禁止；若出血、破水或醫師要求避免，應停止並諮詢。"],
+["懷孕不能泡溫泉？","需避免過熱及造成體溫上升的環境，並依孕期及醫師建議判斷。"],
+["懷孕不能染髮或燙髮？","目前證據有限，建議先詢問醫療人員，選擇通風環境並減少頭皮接觸。"],
+["胎兒不動就是在睡覺？","胎動明顯減少或與平常不同，不應自行認定是在睡覺，應立即聯絡產檢院所評估。"],
+["懷孕可以吃半熟蛋？","建議避免未充分加熱的蛋，以降低食源性風險。"]
+];
+const postTopics=[
+["惡露觀察與照護","產後子宮內膜剝落會排出惡露，顏色通常由紅色逐漸轉為褐色、淡黃色或白色，量也會逐漸減少。保持會陰清潔、勤換衛生棉並觀察氣味與出血量。若每小時浸透一片衛生棉、大量血塊、頭暈、發燒或惡臭，應立即就醫。"],
+["自然產會陰傷口照護","如有會陰撕裂或剪開傷口，初期可能疼痛、腫脹。依醫護指示清潔，排尿或排便後由前往後清潔並輕輕擦乾，勤換衛生棉。若傷口紅腫熱痛加劇、流膿、裂開或發燒，應就醫。"],
+["剖腹產傷口照護","傷口初期可能有拉扯感、疼痛及局部瘀青。依醫囑照顧敷料，保持清潔乾燥，不自行塗抹藥膏或撕除敷料。若紅腫擴大、滲液、流膿、傷口裂開或發燒，應盡快回診。"],
+["子宮復舊與產後宮縮","產後子宮會逐漸收縮回到接近孕前大小，哺乳時可能因催產素而感到宮縮。若疼痛逐漸改善通常是復舊過程的一部分；若腹痛劇烈或持續惡化、合併發燒或大量出血，需就醫。"],
+["排尿與排便照護","產後可能因會陰疼痛、麻醉或骨盆底變化而有排尿困難、便祕。適量飲水、攝取蔬果及纖維，依體力活動。若無法排尿、排尿疼痛伴隨發燒、嚴重腹脹或持續便祕，應告知醫療人員。"],
+["乳房照護與哺乳","乳房可能脹奶、敏感或乳頭疼痛。可依寶寶需求哺乳、確認含乳姿勢，避免過度擠奶或強力按摩。若乳房局部紅腫熱痛合併發燒、畏寒，需評估乳腺炎。"],
+["產後營養與水分","均衡攝取全穀、蔬菜、水果、蛋白質及乳品，補充足夠水分。哺乳者需依食慾及哺乳量增加營養，不需盲目進補或限制多種食物。若有慢性病或貧血，依醫療團隊個別調整。"],
+["產後睡眠與疲勞","新生兒照顧會使睡眠中斷，可在家人協助時分段休息，輪流照顧寶寶並減少非必要家務。若疲倦嚴重到無法照顧自己或寶寶，或合併心悸、暈厥、情緒持續低落，應就醫評估。"],
+["產後情緒與心理照護","產後可能出現情緒起伏，但若低落、焦慮、失眠或無望感持續、影響生活，應尋求婦產科或身心科協助。若出現自傷或傷害寶寶的念頭，請立即告知可信任的人並接受緊急評估。"],
+["產後活動、回診與異常警訊","依生產方式及恢復狀況逐步活動，避免過早劇烈運動。建議依國健署產後健康檢查時程回診。若胸痛、呼吸困難、單側小腿腫痛、嚴重頭痛或視力改變，立即就醫。"]
+];
+const epdsQ=[
+["我能開懷地笑，並看到事物有趣的一面。",["同以前一樣","沒有以前那麼多","肯定比以前少","完全不能"],[0,1,2,3]],
+["我能夠以快樂的心情來期待事情。",["同以前一樣","沒有以前那麼多","肯定比以前少","完全不能"],[0,1,2,3]],
+["當事情不順利時，我會不必要地責備自己。",["沒有這樣","很少這樣","有時候這樣","相當多時候這樣"],[0,1,2,3]],
+["我會無緣無故感到焦慮和擔心。",["沒有這樣","很少這樣","有時候這樣","相當多時候這樣"],[0,1,2,3]],
+["我會無緣無故感到害怕和驚慌。",["沒有這樣","很少這樣","有時候這樣","相當多時候這樣"],[0,1,2,3]],
+["事情壓得我喘不過氣來。",["我一直都能應付得好","大部分時候我都能像平時那樣應付得好","有時候我不能像平時那樣應付得好","大多數時候我都不能應付"],[0,1,2,3]],
+["我很不開心，以致失眠。",["沒有這樣","很少這樣","有時候這樣","相當多時候這樣"],[0,1,2,3]],
+["我感到難過和悲傷。",["沒有這樣","很少這樣","有時候這樣","相當多時候這樣"],[0,1,2,3]],
+["我的不快樂導致我哭泣。",["沒有這樣","很少這樣","有時候這樣","相當多時候這樣"],[0,1,2,3]],
+["我會有傷害自己的想法。",["沒有這樣","很少這樣","有時候這樣","相當多時候這樣"],[0,1,2,3]]
+];
+let state={tab:"首頁",category:"孕期管理",feature:"孕期週數紀錄",foodQuery:"",foodCat:"全部",selectedFood:null,epds:Array(10).fill(null),epdsDone:false,records:[],todos:[],saved:[],postTopic:postTopics[0][0],mythOpen:-1};
+const $=s=>document.querySelector(s);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function setTab(t){state.tab=t;render()}
+function openFeature(cat,item){state.category=cat;state.feature=item;state.tab="衛教";render()}
+function addRecord(text){if(text.trim()){state.records.unshift(text.trim());render()}}
+function addSaved(text){state.saved.unshift(text);render()}
+function render(){
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===state.tab));
+ const v=$("#view");
+ if(state.tab==="首頁"){v.innerHTML=home();bindHome()}
+ else if(state.tab==="衛教"){v.innerHTML=education();bindEducation()}
+ else if(state.tab==="紀錄"){v.innerHTML=recordsPage()}
+ else if(state.tab==="家庭"){v.innerHTML=family()}
+ else{v.innerHTML=profile()}
+}
+function home(){return `<h1>今天也辛苦了，媽媽 ♡</h1>
+<div class="card hero"><h2>孕期週數與預產期</h2><label>末次月經第一天</label><input type="date" id="lmp"><button class="btn" id="calcDue">計算預產期</button><p id="dueResult" class="small">預產期估算以末次月經第一天加280天，若週期不規則或超音波調整，請以醫師確認日期為準。</p></div>
+<div class="card"><h2>今日產檢與提醒</h2><input id="homeReminder" placeholder="輸入產檢、時間或提醒事項"><button class="btn" id="addReminder">＋ 新增提醒</button><div id="reminders">${state.records.map((x,i)=>`<div class="item row between"><span>${esc(x)}</span><button class="btn ghost" data-del-record="${i}">刪除</button></div>`).join("")}</div></div>
+<div class="card"><h2>今日待辦事項</h2><div class="row"><input id="todoInput" placeholder="例如：準備媽媽手冊"><button class="btn" id="addTodo">新增</button></div><div id="todoList">${todoHTML()}</div></div>
+<h2>功能分類</h2><div class="grid">${categories.map(c=>`<button class="tile" data-cat="${c.name}"><strong>${c.name}</strong><span>${c.items.length} 項功能　›</span></button>`).join("")}</div>`}
+function todoHTML(){return state.todos.map((t,i)=>`<label class="option"><input type="checkbox" data-todo="${i}" ${t.done?"checked":""}><span style="${t.done?"text-decoration:line-through":""}">${esc(t.text)}</span><button class="btn ghost" data-del-todo="${i}" style="margin-left:auto">刪除</button></label>`).join("")}
+function bindHome(){
+ $("#calcDue").onclick=()=>{let d=$("#lmp").value;if(!d){$("#dueResult").textContent="請先選擇日期。";return}let date=new Date(d+"T12:00:00");date.setDate(date.getDate()+280);$("#dueResult").textContent="預估預產期："+date.toLocaleDateString("zh-TW");};
+ $("#addReminder").onclick=()=>{addRecord($("#homeReminder").value);};
+ $("#addTodo").onclick=()=>{let x=$("#todoInput").value.trim();if(x){state.todos.push({text:x,done:false});render()}};
+ document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{state.category=b.dataset.cat;state.tab="衛教";render()});
+ document.querySelectorAll("[data-del-record]").forEach(b=>b.onclick=()=>{state.records.splice(+b.dataset.delRecord,1);render()});
+ document.querySelectorAll("[data-todo]").forEach(b=>b.onchange=()=>{state.todos[+b.dataset.todo].done=b.checked;render()});
+ document.querySelectorAll("[data-del-todo]").forEach(b=>b.onclick=()=>{state.todos.splice(+b.dataset.delTodo,1);render()});
+}
+function education(){
+ const c=categories.find(x=>x.name===state.category)||categories[0];
+ return `<h1>${state.category}</h1><div class="tabs">${categories.map(x=>`<button data-category="${x.name}" class="${x.name===state.category?"active":""}">${x.name}</button>`).join("")}</div>
+<div class="grid">${c.items.map(x=>`<button class="tile" data-feature="${esc(x)}"><strong>${esc(x)}</strong><span>點選查看內容　›</span></button>`).join("")}</div>
+<div id="featureDetail" class="card"><h2>${esc(state.feature)}</h2>${featureContent()}</div>`;
+}
+function bindEducation(){
+ document.querySelectorAll("[data-category]").forEach(b=>b.onclick=()=>{state.category=b.dataset.category;state.feature=(categories.find(c=>c.name===state.category)||categories[0]).items[0];render()});
+ document.querySelectorAll("[data-feature]").forEach(b=>b.onclick=()=>{state.feature=b.dataset.feature;render()});
+ bindFeature();
+}
+function featureContent(){
+ const f=state.feature;
+ if(f==="孕婦食物紅綠燈")return foodUI();
+ if(f==="產後情緒溫度計（EPDS）")return epdsUI();
+ if(f==="產後照護資訊")return postUI();
+ if(f==="孕期迷思破解")return mythsUI();
+ if(f==="孕婦運動教練")return exerciseUI();
+ if(f==="孕期週數紀錄")return `<p>輸入末次月經第一天，系統以280天估算預產期及孕週。若週期不規則、人工生殖或醫師依超音波調整，請以醫師確認的預產期為準。</p><label>末次月經第一天</label><input type="date" id="lmp2"><button class="btn" id="weekCalc">計算孕週</button><div id="weekResult" class="detail"></div>`;
+ if(f==="產檢提醒")return `<label>日期與時間</label><input type="datetime-local" id="apptDate"><label>醫院／科別／檢查項目</label><input id="apptText" placeholder="例如：產檢、超音波"><button class="btn" id="saveAppt">儲存產檢提醒</button><div id="apptList">${state.saved.filter(x=>x.startsWith("產檢")).map(x=>`<p>${esc(x)}</p>`).join("")}</div>`;
+ if(f==="孕期營養衛教")return `<p>依孕期階段均衡攝取全穀雜糧、蔬菜、水果、豆魚蛋肉及乳品。注意葉酸、鐵、碘、鈣、維生素D、維生素B12及Omega-3等營養素。</p><div class="grid">${["懷孕初期（未滿13週）","懷孕中期（13至未滿29週）","懷孕後期（29週以上）","產後恢復期（未哺乳）","哺乳初期","哺乳後期"].map(x=>`<button class="tile" data-nutri="${x}">${x}<span>查看營養重點</span></button>`).join("")}</div><div id="nutriDetail" class="detail">選擇階段查看營養建議。</div>`;
+ if(f==="胎動紀錄")return `<p>記錄胎動時間、次數、強度及是否與平常不同。胎動明顯減少或改變，請立即聯絡產科，不要等到隔天。</p><label>胎動狀況</label><select id="kick"><option>和平常差不多</option><option>比平常明顯減少</option><option>和平常不同</option></select><label>備註</label><textarea id="kickNote"></textarea><button class="btn" id="saveKick">儲存胎動紀錄</button><div id="kickWarn"></div>`;
+ if(f==="孕期症狀辨識小幫手")return `<label>目前症狀</label><select id="symptom"><option>輕微噁心或疲倦</option><option>出血或疑似破水</option><option>嚴重腹痛</option><option>胸痛或呼吸困難</option><option>嚴重頭痛或視力改變</option><option>胎動明顯減少</option><option>沒有明顯不適</option></select><button class="btn" id="symptomCheck">評估提醒</button><div id="symptomResult" class="detail"></div>`;
+ if(f==="孕期水腫觀察日記")return `<label>水腫位置</label><select id="edema"><option>沒有明顯水腫</option><option>雙腳／腳踝</option><option>雙手</option><option>臉部</option><option>單側小腿</option></select><label>血壓（若有量測）</label><input id="bp" placeholder="例如 120/80"><label>其他症狀</label><textarea id="edemaNote"></textarea><button class="btn" id="saveEdema">儲存觀察</button><div id="edemaWarn"></div>`;
+ if(f==="生產倒數準備清單")return `<p>依照個人醫院規定準備，以下項目可自行勾選。</p>${["媽媽手冊","健保卡及身分證件","產褥墊及衛生用品","哺乳內衣及出院衣物","寶寶衣物及包巾","尿布及濕紙巾","汽車安全座椅","重要聯絡資訊"].map((x,i)=>`<label class="option"><input type="checkbox" class="bagcheck"><span>${x}</span></label>`).join("")}<p class="small">完成項目會在目前頁面顯示勾選狀態。</p>`;
+ if(f==="傷口復原追蹤器")return `<label>生產方式</label><select id="woundType"><option>自然產會陰傷口</option><option>剖腹產傷口</option></select><label>疼痛程度（0–10）</label><input type="number" min="0" max="10" id="woundPain" value="0"><label>傷口狀況</label><select id="woundState"><option>沒有明顯異常</option><option>紅腫熱痛加劇</option><option>滲液或流膿</option><option>傷口裂開</option><option>發燒</option></select><button class="btn" id="saveWound">儲存傷口紀錄</button><div id="woundWarn"></div>`;
+ if(f==="母乳哺餵問題診療室")return `<label>哺乳問題</label><select id="bf"><option>含乳困難</option><option>乳頭疼痛或破皮</option><option>乳房脹奶</option><option>奶量疑慮</option><option>寶寶吸吮次數疑慮</option><option>乳房紅腫疼痛</option></select><label>補充描述</label><textarea id="bfNote"></textarea><button class="btn" id="saveBf">儲存哺乳紀錄</button><div class="detail">若乳房紅腫熱痛合併發燒、畏寒，請儘快就醫評估乳腺炎。</div>`;
+ if(f==="媽媽睡眠與疲勞管理")return `<label>昨晚睡眠時數</label><input type="number" id="sleep" min="0" max="24" value="6"><label>疲勞程度（0–10）</label><input type="range" id="tired" min="0" max="10" value="5"><p id="tiredVal">疲勞：5 / 10</p><button class="btn" id="saveSleep">儲存睡眠紀錄</button><div class="detail">可與家人協調輪流照顧寶寶，利用可休息時段分段補眠。若疲勞嚴重影響日常功能，請尋求醫療協助。</div>`;
+ if(f==="產後身體復原日記")return `<label>今天的身體感受</label><textarea id="recovery" placeholder="例如：精神、活動、疼痛、食慾"></textarea><button class="btn" id="saveRecovery">儲存復原日記</button>`;
+ return `<p>此功能提供照護紀錄與衛教提醒，請依醫療人員指示使用。</p><textarea id="genericNote" placeholder="輸入今天的紀錄"></textarea><button class="btn" id="saveGeneric">儲存紀錄</button>`;
+}
+function foodUI(){
+ const cats=["全部",...new Set(foods.map(f=>f.cat))];
+ const filtered=foods.filter(f=>(state.foodCat==="全部"||f.cat===state.foodCat)&&(!state.foodQuery||f.name.includes(state.foodQuery)));
+ const selected=state.selectedFood;
+ return `<p class="muted">依食物種類、烹調方式及保存條件提供一般孕期飲食提醒。</p><div class="food-layout"><section><label>搜尋食物名稱</label><input id="foodSearch" value="${esc(state.foodQuery)}" placeholder="例如：壽司、牛奶、咖啡、雞蛋"><div class="tabs">${cats.map(c=>`<button data-foodcat="${c}" class="${state.foodCat===c?"active":""}">${c}</button>`).join("")}</div><p class="small">找到 ${filtered.length} 項食物，點選項目即可查看完整內容。</p><div id="foodList">${filtered.map(f=>`<button class="item ${selected&&selected.name===f.name?"active":""}" data-food="${f.name}" style="display:block;width:100%;text-align:left"><div class="row between"><strong>${f.name}</strong><span class="pill ${f.light==="綠燈"?"green":f.light==="黃燈"?"yellow":"red"}">${f.light}</span></div><span class="small">${f.cat}</span></button>`).join("")||`<div class="detail">查無資料。請勿直接視為安全，建議確認食材、烹調方式及保存條件。</div>`}</div></section><section><div id="foodDetail" class="detail">${selected?foodDetail(selected):"← 請先從左側清單點選食物，這裡會顯示食用建議。"}</div></section></div><p class="small">提醒：綠燈不代表可無限制食用；有妊娠糖尿病、腎臟病、食物過敏或其他特殊狀況，需個別諮詢營養師或醫療人員。</p>`;
+}
+function foodDetail(f){return `<div class="row between"><h2>${f.name}</h2><span class="pill ${f.light==="綠燈"?"green":f.light==="黃燈"?"yellow":"red"}">${f.light}</span></div><p><b>分類：</b>${f.cat}</p><p><b>專業評估：</b>${f.reason}</p><p><b>食用建議：</b>${f.tip}</p><button class="btn secondary" id="saveFood">☆ 收藏這項食物</button>`}
+function epdsUI(){
+ const count=state.epds.filter(x=>x!==null).length,total=state.epds.reduce((a,x)=>a+(x===null?0:x),0),q10=state.epds[9];
+ return `<div class="card hero"><h2>愛丁堡產後憂鬱量表 EPDS</h2><p>請回想過去七天的感受，每題選擇一個最符合的答案。共10題，每題0–3分，總分0–30分。</p><span class="pill yellow">情緒篩檢，不是診斷</span></div><div class="row between"><b>作答進度</b><span>${count}/10 題</span></div><div class="progress"><div style="width:${count*10}%"></div></div>${epdsQ.map((q,i)=>`<div class="card"><h3>${i+1}. ${q[0]}</h3>${q[1].map((o,j)=>`<label class="option"><input type="radio" name="epds${i}" value="${q[2][j]}" ${state.epds[i]===q[2][j]?"checked":""}><span>${o}</span><span class="small" style="margin-left:auto">${q[2][j]}分</span></label>`).join("")}</div>`).join("")}<div class="card"><h2>評估結果</h2><h1>${total} / 30 分</h1><p>已完成 ${count} / 10 題</p><button class="btn" id="epdsSubmit" ${count!==10?"disabled":""}>完成評估並查看結果</button> <button class="btn secondary" id="epdsReset">重新填寫</button><div id="epdsResult">${state.epdsDone?epdsResultHTML(total,q10):count!==10?`<p class="small">請完成全部題目後再查看結果。</p>`:""}</div></div>`;
+}
+function epdsResultHTML(total,q10){if(q10!==0)return `<div class="detail"><span class="pill red">第10題需立即關注</span><p><b>安全優先：</b>第10題只要不是「沒有這樣」，不論總分多少，都需要立即進一步確認目前是否有自傷想法、計畫或立即危險。請現在告知可信任的人或醫療人員，不要獨自承受；若有立即危險，請有人陪同至急診或撥打119。</p><p>台灣安心專線：1925。</p></div>`;if(total>=13)return `<div class="detail"><span class="pill red">建議儘快專業評估</span><p>分數顯示可能有明顯情緒困擾，建議儘快安排婦產科、身心科或心理專業人員評估。</p></div>`;if(total>=9)return `<div class="detail"><span class="pill yellow">建議留意與追蹤</span><p>可能有情緒困擾，建議與家人討論、尋求支持，並安排專業人員評估。9分屬本原型提醒區間，分級仍應依醫療單位採用版本。</p></div>`;return `<div class="detail"><span class="pill green">目前篩檢分數較低</span><p>請持續留意自己的情緒與生活狀況。若仍感到困擾，即使分數較低也可以主動求助。</p></div>`}
+function postUI(){return `<p>選擇主題查看個別照護資訊。產後恢復依自然產、剖腹產及個人狀況不同。</p>${postTopics.map(x=>`<button class="item" data-post="${x[0]}" style="display:block;width:100%;text-align:left"><b>${x[0]}</b><span class="small" style="float:right">查看 ›</span></button>`).join("")}<div id="postDetail" class="detail"><h2>${state.postTopic}</h2>${(postTopics.find(x=>x[0]===state.postTopic)||postTopics[0])[1]}</div>`}
+function mythsUI(){return `<p>點選迷思卡片，即可展開破解說明。</p>${myths.map((m,i)=>`<button class="item" data-myth="${i}" style="display:block;width:100%;text-align:left"><b>${i+1}. ${m[0]}</b>${state.mythOpen===i?`<p class="detail"><b>破解：</b>${m[1]}</p>`:"<span class='small' style='float:right'>點選查看</span>"}</button>`).join("")}`}
+function exerciseUI(){return `<label>目前孕期</label><select id="exerciseStage"><option>懷孕初期</option><option>懷孕中期</option><option>懷孕後期</option></select><label>目前活動量</label><select id="activity"><option>很少運動</option><option>偶爾散步</option><option>規律運動</option></select><label>醫師是否限制運動</label><select id="clearance"><option>尚未詢問醫師</option><option>醫師確認可運動</option><option>醫師限制運動</option></select><label>目前警訊</label><select id="exerciseSymptom"><option>沒有上述警訊</option><option>出血、破水或規律疼痛宮縮</option><option>胸痛、暈厥或嚴重呼吸困難</option><option>嚴重頭痛、視力改變或胎動減少</option><option>單側小腿疼痛腫脹</option></select><label>運動目標</label><select id="exerciseGoal"><option>放鬆及伸展</option><option>改善活動力</option><option>舒緩腰背不適</option><option>維持體能</option></select><button class="btn" id="exerciseAssess">產生個人化建議</button><div id="exerciseResult" class="detail">完成選擇後點擊評估。</div><p class="small">無併發症孕婦一般可朝每週150分鐘中等強度活動努力，但需依醫療評估調整；可說話但不能唱歌作為強度參考。原型評估僅依自填資料，不能取代醫師許可。</p>`}
+function bindFeature(){
+ const f=state.feature;
+ if(f==="孕婦食物紅綠燈"){
+  $("#foodSearch").oninput=e=>{state.foodQuery=e.target.value;let pos=e.target.selectionStart;render();let x=$("#foodSearch");x.focus();x.setSelectionRange(pos,pos)};
+  document.querySelectorAll("[data-foodcat]").forEach(b=>b.onclick=()=>{state.foodCat=b.dataset.foodcat;render()});
+  document.querySelectorAll("[data-food]").forEach(b=>b.onclick=()=>{state.selectedFood=foods.find(x=>x.name===b.dataset.food);render()});
+  if($("#saveFood"))$("#saveFood").onclick=()=>addSaved("食物收藏："+state.selectedFood.name);
+ }
+ if(f==="產後情緒溫度計（EPDS）"){
+  document.querySelectorAll('input[type="radio"][name^="epds"]').forEach(r=>r.onchange=()=>{let i=+r.name.replace("epds","");state.epds[i]=+r.value;state.epdsDone=false;render()});
+  $("#epdsSubmit").onclick=()=>{state.epdsDone=true;render()};
+  $("#epdsReset").onclick=()=>{state.epds=Array(10).fill(null);state.epdsDone=false;render()};
+ }
+ if(f==="產後照護資訊")document.querySelectorAll("[data-post]").forEach(b=>b.onclick=()=>{state.postTopic=b.dataset.post;render()});
+ if(f==="孕期迷思破解")document.querySelectorAll("[data-myth]").forEach(b=>b.onclick=()=>{let i=+b.dataset.myth;state.mythOpen=state.mythOpen===i?-1:i;render()});
+ if(f==="孕婦運動教練")$("#exerciseAssess").onclick=()=>{let s=$("#exerciseStage").value,clear=$("#clearance").value,sym=$("#exerciseSymptom").value;let text;if(clear==="醫師限制運動"||sym!=="沒有上述警訊")text="<span class='pill red'>暫停運動並先接受評估</span><p>目前有醫師限制或警訊，請勿自行運動，立即聯絡產檢醫療團隊評估。</p>";else if(clear==="尚未詢問醫師")text="<span class='pill yellow'>先向產檢團隊確認</span><p>請先確認是否有運動禁忌。若醫師確認可運動，可從短時間低強度開始。</p>";else text=`<span class='pill green'>可考慮溫和活動</span><p>${s}建議：${s==="懷孕初期"?"短時間散步、肩頸放鬆及溫和呼吸。":s==="懷孕中期"?"散步、溫和孕婦伸展及四足跪姿骨盆活動。":"短時間散步、坐姿骨盆前後傾及側躺伸展。"}以能正常說話為原則，避免過熱、跌倒及憋氣用力。</p>`;$("#exerciseResult").innerHTML=text;};
+ if(f==="孕期週數紀錄")$("#weekCalc").onclick=()=>{let d=$("#lmp2").value;if(!d)return;let start=new Date(d+"T12:00:00"),now=new Date(),days=Math.floor((now-start)/86400000),weeks=Math.floor(days/7),rem=days%7;$("#weekResult").textContent=days<0?"日期不能晚於今天。":`估算孕週：${weeks}週${rem}天。此為依末次月經估算，請以醫師確認孕週為準。`};
+ if(f==="產檢提醒")$("#saveAppt").onclick=()=>{let t=$("#apptText").value,d=$("#apptDate").value;if(t)addSaved("產檢｜"+(d?new Date(d).toLocaleString("zh-TW"):"未設定時間")+"｜"+t)};
+ if(f==="孕期營養衛教")document.querySelectorAll("[data-nutri]").forEach(b=>b.onclick=()=>{$("#nutriDetail").innerHTML=`<b>${b.dataset.nutri}</b><p>以均衡飲食為原則，注意葉酸、鐵、碘、鈣、維生素D、蛋白質及膳食纖維。依孕期及個人健康狀況調整熱量，不需盲目進補；有妊娠糖尿病或其他疾病請接受個別營養指導。</p>`});
+ if(f==="胎動紀錄")$("#saveKick").onclick=()=>{let k=$("#kick").value,n=$("#kickNote").value;addSaved("胎動｜"+k+"｜"+n);if(k!=="和平常差不多")$("#kickWarn").innerHTML='<span class="pill red">請立即聯絡產科評估，不要等待。</span>'};
+ if(f==="孕期症狀辨識小幫手")$("#symptomCheck").onclick=()=>{let s=$("#symptom").value;$("#symptomResult").innerHTML=["出血或疑似破水","嚴重腹痛","胸痛或呼吸困難","嚴重頭痛或視力改變","胎動明顯減少"].includes(s)?'<span class="pill red">立即聯絡產科或就醫</span><p>請勿等待症狀自行改善。</p>':'<span class="pill yellow">持續觀察並記錄</span><p>若症狀持續、惡化或感到不安，請聯絡產檢醫療團隊。</p>'};
+ if(f==="孕期水腫觀察日記")$("#saveEdema").onclick=()=>{let e=$("#edema").value,n=$("#edemaNote").value,b=$("#bp").value;addSaved("水腫｜"+e+"｜血壓："+b+"｜"+n);if(e==="臉部"||e==="單側小腿")$("#edemaWarn").innerHTML='<span class="pill red">若突然出現臉手腫、頭痛視力改變或單側腿痛腫，請立即就醫評估。</span>'};
+ if(f==="傷口復原追蹤器")$("#saveWound").onclick=()=>{let s=$("#woundState").value;addSaved("傷口｜"+$("#woundType").value+"｜疼痛"+$("#woundPain").value+"｜"+s);if(s!=="沒有明顯異常")$("#woundWarn").innerHTML='<span class="pill red">建議儘快聯絡醫療人員評估。</span>'};
+ if(f==="母乳哺餵問題診療室")$("#saveBf").onclick=()=>addSaved("哺乳｜"+$("#bf").value+"｜"+$("#bfNote").value);
+ if(f==="媽媽睡眠與疲勞管理"){ $("#tired").oninput=()=>$("#tiredVal").textContent="疲勞："+$("#tired").value+" / 10";$("#saveSleep").onclick=()=>addSaved("睡眠｜"+$("#sleep").value+"小時｜疲勞"+$("#tired").value+"/10");}
+ if(f==="產後身體復原日記")$("#saveRecovery").onclick=()=>addSaved("產後復原｜"+$("#recovery").value);
+ if($("#saveGeneric"))$("#saveGeneric").onclick=()=>addSaved(f+"｜"+$("#genericNote").value);
+}
+function recordsPage(){return `<h1>我的紀錄</h1><div class="card"><h2>健康與衛教紀錄</h2>${state.saved.length?state.saved.map((x,i)=>`<div class="item row between"><span>${esc(x)}</span><button class="btn ghost" data-remove="${i}">刪除</button></div>`).join(""):"<p class='muted'>尚無紀錄。完成各功能的儲存操作後，紀錄會顯示在這裡。</p>"}</div>`}
+function family(){return `<h1>家庭共同照護 ♡</h1><div class="card hero"><h2>媽媽授權分享</h2><p>此為前端展示原型，邀請碼不具備真正的帳號驗證或雲端安全性。</p><label>展示邀請碼</label><input id="inviteCode" value="MAMA2026"><button class="btn secondary" id="toggleShare">${state.share?"取消媽媽授權":"媽媽同意分享紀錄"}</button><p id="shareStatus">${state.share?"目前為展示授權狀態":"尚未授權"}</p><label>爸爸輸入邀請碼</label><input id="dadCode" placeholder="輸入邀請碼"><button class="btn" id="dadEnter">進入爸爸模式</button><div id="dadResult"></div></div><div class="card"><h2>爸爸的待產包清單</h2>${["媽媽手冊及證件","媽媽出院衣物","寶寶衣物及包巾","尿布及濕紙巾","汽車安全座椅","充電器及重要聯絡資訊"].map(x=>`<label class="option"><input type="checkbox"><span>${x}</span></label>`).join("")}</div><div class="card"><h2>爸爸照護指南</h2>${["孕期營養及飲食迷思","孕期症狀與警訊","陪同產檢與檢查","生產徵兆及流程","產後惡露與傷口","母乳哺餵支持","情緒支持與陪伴"].map(x=>`<div class="item">${x}</div>`).join("")}</div>`}
+function profile(){return `<h1>我的</h1><div class="card"><h2>孕產婦小幫手 ♡</h2><p>陪伴妳走過每一個孕產階段。</p><p class="muted">目前為單機互動原型。資料保存在目前瀏覽器頁面執行期間，尚未連接雲端資料庫、帳號登入或推播通知。</p><button class="btn secondary" id="clearAll">清除本次展示紀錄</button></div>`}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+document.addEventListener("click",e=>{
+ if(e.target.matches("[data-remove]")){state.saved.splice(+e.target.dataset.remove,1);render()}
+ if(e.target.id==="toggleShare"){state.share=!state.share;render()}
+ if(e.target.id==="dadEnter"){let code=$("#dadCode").value;if(state.share&&code===$("#inviteCode").value)$("#dadResult").innerHTML='<span class="pill green">已進入展示爸爸模式</span><p>僅展示授權後的畫面，非真實安全存取。</p>';else $("#dadResult").innerHTML='<span class="pill red">授權尚未開啟或邀請碼錯誤</span>'}
+ if(e.target.id==="clearAll"){if(confirm("確定清除本次展示紀錄？")){state.saved=[];state.records=[];state.todos=[];render()}}
+});
+render();
+</script>
+</body>
+</html>
